@@ -166,6 +166,14 @@ kbd{font:inherit;font-size:11px;padding:1px 5px;border:1px solid var(--line);bor
 .th img{object-fit:contain;background:black}
 .th.d{opacity:1}.th.d img{opacity:.52}
 @media(max-height:580px){.grp{grid-template-columns:minmax(84px,1fr) 135px}.sheet{max-height:96dvh}}
+ .vintage .chips{grid-template-columns:repeat(5,1fr);gap:4px;padding-left:9px;padding-right:9px}
+.vintage .chip{font-size:clamp(11px,3.25vw,14px);padding:0 1px}
+.vintage .tag,.vintage .chip[aria-current=true]{background:#d0edb8;color:#101a0b}
+.vintage .grp{grid-template-columns:1fr min(10vh,72px);gap:8px;padding:6px 0}
+.vintage .thumbs{display:block}.vintage .th{width:100%;display:block}
+.meta a,.other{color:#d0edb8;pointer-events:auto;display:inline-flex;align-items:center;min-height:42px;text-decoration:underline;text-underline-offset:3px}
+.other{font-size:14px}
+@media(max-width:375px){.vintage .cap .type{font-size:15px}.vintage .cap{gap:6px}.meta a{font-size:11px}}
 </style></head><body>
 <div hidden class="app" id="app"><div class="feed" id="feed" aria-label="Pinstripe videos"></div>
 <div class="top"><div class="row1"><div class="brand">Venture Archives</div>
@@ -191,9 +199,15 @@ kbd{font:inherit;font-size:11px;padding:1px 5px;border:1px solid var(--line);bor
   <textarea class="fallback" id="copyText" hidden readonly aria-label="Picks to copy"></textarea><div class="list" id="list"></div>
 </section>
 
-<script src="config.js?v=10"></script><script>
+<script src="config.js?v=10green5"></script><script>
 "use strict";
 const $=s=>document.querySelector(s);
+const vintage=new URLSearchParams(location.search).get('cut')==='vintage'
+if(vintage){
+ document.body.classList.add('vintage')
+ document.title='Venture Archives · Five vintage edits'
+ $("#doneN").textContent='0 / 5'
+}
 const STORE_KEY="tiktokreview:venture-pinstripe-six-16dec";
 const ICON_ON='<svg viewBox="0 0 24 24"><path d="M4 10v4h3l5 4V6L7 10H4z"/><path d="M16 9a4 4 0 010 6M18.5 6.5a7.5 7.5 0 010 11"/></svg>';
 const ICON_OFF='<svg viewBox="0 0 24 24"><path d="M4 10v4h3l5 4V6L7 10H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>';
@@ -250,13 +264,16 @@ async function sync(){
  }
 }
 async function start(){
- catalog=await (await fetch('feed.json?v=10')).json()
+ catalog=await (await fetch('feed.json?v=10green5')).json()
  catalog.items.forEach(x=>allIDs.add(x.id));votes=clean(read(STORE_KEY,{}))
+ catalog.items=catalog.items.filter(x=>!!x.ref===vintage)
+ catalog.order=catalog.order.filter(g=>catalog.items.some(x=>x.group===g))
+ if(vintage)catalog.ratio=9/16
  pair=catalog.fixed;await mount()
 }
 let generation=0
 $("#copy").onclick=async()=>{
- const list=["Venture Archives · Pinstripe · Six smile clips · [10]",...items.map((x,i)=>groups[x.group]+" · "+x.short+" — "+x.title+" · "+({S:"Superlike",K:"Keep",D:"Delete"}[vote(i)]||"Unvoted"))].join("\n")
+ const list=[vintage?"Venture Archives · Pinstripe · Five vintage edits · [10]":"Venture Archives · Pinstripe · Six smile clips · [10]",...items.map((x,i)=>groups[x.group]+" · "+x.short+" — "+x.title+" · "+({S:"Superlike",K:"Keep",D:"Delete"}[vote(i)]||"Unvoted"))].join("\n")
  try{
   await navigator.clipboard.writeText(list)
   $("#copy").textContent="Copied"
@@ -345,12 +362,19 @@ async function mount(){
  $("#soundBtn").setAttribute("aria-pressed","false")
  $("#app").hidden=false
  feed.replaceChildren();$("#list").replaceChildren();$("#chips").replaceChildren()
- items=d.order.flatMap(g=>pair.map(k=>d.items.find(x=>x.short===k&&x.group===g)))
- $("#ready").textContent="0 / 6 ready"
+ items=d.items
+ $("#ready").textContent="0 / "+items.length+" ready"
  document.documentElement.style.setProperty("--ar",d.ratio)
  for(const [i,x] of items.entries()){
   const s=document.createElement("article");s.className="slide";s.dataset.i=i
   s.innerHTML='<img alt="" src="'+x.thumb+'"><div class="stamp"><span></span></div><div class="paused"><div><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg></div></div><div class="cap"><span class="tag">'+x.short+'</span><div class="type">'+x.title+'</div><div class="meta">4 s · 1×</div></div>'
+  if(x.ref){
+    const a=document.createElement("a")
+    a.href=x.ref;a.target="_blank";a.rel="noopener noreferrer";a.textContent=x.take+" · Reference"
+    a.setAttribute("aria-label","View reference "+x.short+" for take "+x.take)
+    a.addEventListener('click',event=>{event.stopPropagation();video().pause()})
+    s.querySelector('.meta').replaceChildren(a)
+  }
   feed.append(s);slides.push(s)
  }
  for(const g of d.order){
@@ -359,8 +383,13 @@ async function mount(){
   items.forEach((x,i)=>{if(x.group!==g)return
    const b=document.createElement("button");b.dataset.i=i;b.setAttribute("aria-label",groups[x.group]+" "+x.short+" "+x.title);b.innerHTML='<img alt="" src="'+x.thumb+'"><i></i>'
    b.onclick=()=>{openSheet(false);go(i)};group.lastElementChild.append(b)
+   if(vintage)group.querySelector("h3").textContent=x.short+" · "+x.title
   })
  }
+ const other=document.createElement("a");other.className="other"
+ other.href=vintage?'./?cut=six':'./?cut=vintage'
+ other.textContent=vintage?'Review the original six clips':'Review five vintage edits'
+ $("#list").prepend(other)
  feed.onscroll=()=>{const i=feed.scrollTop/feed.clientHeight;if(Math.abs(i-Math.round(i))<.4)activate(Math.round(i))}
  feed.onclick=toggle
  $("#soundIcon").innerHTML=ICON_OFF;$("#soundLbl").textContent="Muted";$("#soundBtn").onclick=sound
