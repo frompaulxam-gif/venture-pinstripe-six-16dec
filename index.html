@@ -199,7 +199,7 @@ kbd{font:inherit;font-size:11px;padding:1px 5px;border:1px solid var(--line);bor
   <textarea class="fallback" id="copyText" hidden readonly aria-label="Picks to copy"></textarea><div class="list" id="list"></div>
 </section>
 
-<script src="config.js?v=10green5"></script><script>
+<script src="config.js?v=10pan5"></script><script>
 "use strict";
 const $=s=>document.querySelector(s);
 const vintage=new URLSearchParams(location.search).get('cut')==='vintage'
@@ -264,11 +264,11 @@ async function sync(){
  }
 }
 async function start(){
- catalog=await (await fetch('feed.json?v=10green5')).json()
+ catalog=await (await fetch('feed.json?v=10pan5')).json()
  catalog.items.forEach(x=>allIDs.add(x.id));votes=clean(read(STORE_KEY,{}))
  catalog.items=catalog.items.filter(x=>!!x.ref===vintage)
  catalog.order=catalog.order.filter(g=>catalog.items.some(x=>x.group===g))
- if(vintage)catalog.ratio=9/16
+ if(vintage){catalog.ratio=9/16;catalog.items.forEach(x=>x.src+="?v=pan5")}
  pair=catalog.fixed;await mount()
 }
 let generation=0
