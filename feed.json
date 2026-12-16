@@ -98,7 +98,9 @@
    "src": "media/vintage-1.mp4",
    "thumb": "thumbs/vintage-1.jpg",
    "ref": "https://uk.pinterest.com/pin/827395762816552951/",
-   "take": "A"
+   "take": "A",
+   "width": 480,
+   "height": 600
   },
   {
    "id": "vintage-2",
@@ -110,7 +112,9 @@
    "src": "media/vintage-2.mp4",
    "thumb": "thumbs/vintage-2.jpg",
    "ref": "https://uk.pinterest.com/pin/755549275000167261/",
-   "take": "T"
+   "take": "T",
+   "width": 480,
+   "height": 600
   },
   {
    "id": "vintage-3",
@@ -122,7 +126,9 @@
    "src": "media/vintage-3.mp4",
    "thumb": "thumbs/vintage-3.jpg",
    "ref": "https://uk.pinterest.com/pin/639440847117373216/",
-   "take": "A"
+   "take": "A",
+   "width": 480,
+   "height": 600
   },
   {
    "id": "vintage-4",
@@ -134,19 +140,23 @@
    "src": "media/vintage-4.mp4",
    "thumb": "thumbs/vintage-4.jpg",
    "ref": "https://uk.pinterest.com/pin/742742163564486269/",
-   "take": "T"
+   "take": "T",
+   "width": 480,
+   "height": 600
   },
   {
    "id": "vintage-5",
    "group": "vintage-5",
-   "title": "Québec · Night",
+   "title": "Québec · Daylight",
    "short": "5",
    "kind": "video",
    "duration": 4,
    "src": "media/vintage-5.mp4",
    "thumb": "thumbs/vintage-5.jpg",
    "ref": "https://www.youtube.com/watch?v=y56D2WIeKxg",
-   "take": "A"
+   "take": "A",
+   "width": 480,
+   "height": 600
   }
  ]
 }
