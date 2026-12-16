@@ -1,0 +1,82 @@
+{
+ "title": "Venture Archives",
+ "subtitle": "Pinstripe · Six smile clips",
+ "ratio": 0.7466666666666667,
+ "playbackRate": 1,
+ "groups": {
+  "original": "Originals",
+  "shirt": "New shirt",
+  "cam": "Camcorder"
+ },
+ "order": [
+  "original",
+  "shirt",
+  "cam"
+ ],
+ "fixed": [
+  "A",
+  "T"
+ ],
+ "items": [
+  {
+   "id": "A-original",
+   "group": "original",
+   "title": "Soft tilt",
+   "short": "A",
+   "src": "https://frompaulxam-gif.github.io/venture-pinstripe-motion-16dec/media/pinstripe_A.mp4",
+   "thumb": "https://frompaulxam-gif.github.io/venture-pinstripe-motion-16dec/thumbs/pinstripe_A.jpg",
+   "duration": 4,
+   "kind": "video"
+  },
+  {
+   "id": "T-original",
+   "group": "original",
+   "title": "Tilted smile",
+   "short": "T",
+   "src": "https://frompaulxam-gif.github.io/venture-pinstripe-motion-16dec/media/pinstripe_T.mp4",
+   "thumb": "https://frompaulxam-gif.github.io/venture-pinstripe-motion-16dec/thumbs/pinstripe_T.jpg",
+   "duration": 4,
+   "kind": "video"
+  },
+  {
+   "id": "A-shirt",
+   "group": "shirt",
+   "title": "Soft tilt",
+   "short": "A",
+   "src": "media/A-shirt.mp4",
+   "thumb": "thumbs/A-shirt.jpg",
+   "duration": 4,
+   "kind": "video"
+  },
+  {
+   "id": "T-shirt",
+   "group": "shirt",
+   "title": "Tilted smile",
+   "short": "T",
+   "src": "media/T-shirt.mp4",
+   "thumb": "thumbs/T-shirt.jpg",
+   "duration": 4,
+   "kind": "video"
+  },
+  {
+   "id": "A-cam",
+   "group": "cam",
+   "title": "Soft tilt",
+   "short": "A",
+   "src": "media/A-cam.mp4",
+   "thumb": "thumbs/A-cam.jpg",
+   "duration": 4,
+   "kind": "video"
+  },
+  {
+   "id": "T-cam",
+   "group": "cam",
+   "title": "Tilted smile",
+   "short": "T",
+   "src": "media/T-cam.mp4",
+   "thumb": "thumbs/T-cam.jpg",
+   "duration": 4,
+   "kind": "video"
+  }
+ ]
+}
