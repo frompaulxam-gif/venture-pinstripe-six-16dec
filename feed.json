@@ -100,7 +100,8 @@
    "ref": "https://uk.pinterest.com/pin/827395762816552951/",
    "take": "A",
    "width": 480,
-   "height": 600
+   "height": 600,
+   "revision": "hand45"
   },
   {
    "id": "vintage-2",
@@ -114,7 +115,8 @@
    "ref": "https://uk.pinterest.com/pin/755549275000167261/",
    "take": "T",
    "width": 480,
-   "height": 600
+   "height": 600,
+   "revision": "hand45"
   },
   {
    "id": "vintage-3",
@@ -128,7 +130,8 @@
    "ref": "https://uk.pinterest.com/pin/639440847117373216/",
    "take": "A",
    "width": 480,
-   "height": 600
+   "height": 600,
+   "revision": "hand45"
   },
   {
    "id": "vintage-4",
@@ -142,7 +145,8 @@
    "ref": "https://uk.pinterest.com/pin/742742163564486269/",
    "take": "T",
    "width": 480,
-   "height": 600
+   "height": 600,
+   "revision": "hand45"
   },
   {
    "id": "vintage-5",
@@ -156,7 +160,8 @@
    "ref": "https://www.youtube.com/watch?v=y56D2WIeKxg",
    "take": "A",
    "width": 480,
-   "height": 600
+   "height": 600,
+   "revision": "hand45"
   }
  ]
 }

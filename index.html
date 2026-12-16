@@ -199,7 +199,7 @@ kbd{font:inherit;font-size:11px;padding:1px 5px;border:1px solid var(--line);bor
   <textarea class="fallback" id="copyText" hidden readonly aria-label="Picks to copy"></textarea><div class="list" id="list"></div>
 </section>
 
-<script src="config.js?v=10grain45"></script><script>
+<script src="config.js?v=10hand45"></script><script>
 "use strict";
 const $=s=>document.querySelector(s);
 const vintage=new URLSearchParams(location.search).get('cut')==='vintage'
@@ -264,11 +264,11 @@ async function sync(){
  }
 }
 async function start(){
- catalog=await (await fetch('feed.json?v=10grain45')).json()
+ catalog=await (await fetch('feed.json?v=10hand45')).json()
  catalog.items.forEach(x=>allIDs.add(x.id));votes=clean(read(STORE_KEY,{}))
  catalog.items=catalog.items.filter(x=>!!x.ref===vintage)
  catalog.order=catalog.order.filter(g=>catalog.items.some(x=>x.group===g))
- if(vintage){catalog.ratio=4/5;catalog.items.forEach(x=>{x.src+="?v=grain45";x.thumb+="?v=grain45"})}
+ if(vintage){catalog.ratio=4/5;catalog.items.forEach(x=>{x.src+="?v=hand45";x.thumb+="?v=hand45"})}
  pair=catalog.fixed;await mount()
 }
 let generation=0
@@ -387,7 +387,7 @@ async function mount(){
   })
  }
  const other=document.createElement("a");other.className="other"
- other.href=vintage?'./?cut=six':'./?cut=vintage&v=grain45'
+ other.href=vintage?'./?cut=six':'./?cut=vintage&v=hand45'
  other.textContent=vintage?'Review the original six clips':'Review five vintage edits'
  $("#list").prepend(other)
  feed.onscroll=()=>{const i=feed.scrollTop/feed.clientHeight;if(Math.abs(i-Math.round(i))<.4)activate(Math.round(i))}
